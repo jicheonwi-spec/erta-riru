@@ -65,8 +65,12 @@ main { padding-block: 38px 56px; min-height: 54vh; }
 .primary:hover { background: var(--accent); }
 .paper { background: var(--paper); border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 9px 28px #46232608; }
 .world-paper, .detail { border-top: 3px solid var(--accent); }
+.world-contents { margin-bottom: 16px; padding: 15px clamp(19px, 3vw, 32px); }
+.world-contents h3 { color: var(--deep); font-size: 1.1rem; }
+.world-contents ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 3px 16px; margin: 8px 0 0; padding: 0; list-style: none; }
+.world-contents a { display: inline-block; min-height: 42px; padding: 7px 0; }
 .world-paper { padding: clamp(19px, 4.5vw, 50px); }
-.world-paper section { max-width: 83ch; margin-inline: auto; }
+.world-paper section { max-width: 83ch; margin-inline: auto; scroll-margin-top: 14px; }
 .world-paper section + section { border-top: 1px solid var(--border); padding-top: 24px; margin-top: 26px; }
 .world-paper h3 { font-size: 1.35rem; color: var(--deep); }
 .world-paper p, .detail p { margin: .75rem 0 0; overflow-wrap: anywhere; }

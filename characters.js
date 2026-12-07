@@ -14,7 +14,7 @@ globalThis.etraCharacters = [
       "관찰",
       "용기"
     ],
-    "portrait": "portraits/yuri.webp",
+    "portrait": "portraits/yuri.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%83%A6%E3%83%AA(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%9C%A0%EB%A6%AC(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -63,7 +63,7 @@ globalThis.etraCharacters = [
       "강단",
       "긴장"
     ],
-    "portrait": "portraits/tsutsuji.webp",
+    "portrait": "portraits/tsutsuji.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%83%84%E3%83%84%E3%82%B8(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%B8%A0%EC%B8%A0%EC%A7%80",
     "sections": [
@@ -112,7 +112,7 @@ globalThis.etraCharacters = [
       "행동력",
       "강단"
     ],
-    "portrait": "portraits/karin.webp",
+    "portrait": "portraits/karin.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%82%AB%E3%83%AA%E3%83%B3(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%B9%B4%EB%A6%B0(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -161,7 +161,7 @@ globalThis.etraCharacters = [
       "솔직함",
       "그림"
     ],
-    "portrait": "portraits/akane.webp",
+    "portrait": "portraits/akane.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%82%A2%E3%82%AB%E3%83%8D(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%95%84%EC%B9%B4%EB%84%A4(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -210,7 +210,7 @@ globalThis.etraCharacters = [
       "우아함",
       "단호함"
     ],
-    "portrait": "portraits/yuzuriha.webp",
+    "portrait": "portraits/yuzuriha.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%83%A6%E3%82%BA%E3%83%AA%E3%83%8F(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%9C%A0%EC%A6%88%EB%A6%AC%ED%95%98(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -259,7 +259,7 @@ globalThis.etraCharacters = [
       "생활 감각",
       "독특한 발상"
     ],
-    "portrait": "portraits/azami.webp",
+    "portrait": "portraits/azami.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%82%A2%E3%82%B6%E3%83%9F(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%95%84%EC%9E%90%EB%AF%B8(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -357,7 +357,7 @@ globalThis.etraCharacters = [
       "용기",
       "생활감"
     ],
-    "portrait": "portraits/kuroki.webp",
+    "portrait": "portraits/kuroki.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%82%AF%E3%83%AD%E3%82%AD(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%BF%A0%EB%A1%9C%ED%82%A4(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -406,7 +406,7 @@ globalThis.etraCharacters = [
       "단호함",
       "토끼상"
     ],
-    "portrait": "portraits/katsura.webp",
+    "portrait": "portraits/katsura.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%82%AB%E3%83%84%E3%83%A9(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%B9%B4%EC%B8%A0%EB%9D%BC(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -455,7 +455,7 @@ globalThis.etraCharacters = [
       "체면",
       "설명"
     ],
-    "portrait": "portraits/hiiragi.webp",
+    "portrait": "portraits/hiiragi.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%83%92%E3%82%A4%E3%83%A9%E3%82%AE(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%ED%9E%88%EC%9D%B4%EB%9D%BC%EA%B8%B0(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -553,7 +553,7 @@ globalThis.etraCharacters = [
       "눈치",
       "정"
     ],
-    "portrait": "portraits/akamatsu.webp",
+    "portrait": "portraits/akamatsu.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%82%A2%E3%82%AB%E3%83%9E%E3%83%84(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%95%84%EC%B9%B4%EB%A7%88%EC%B8%A0(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -602,7 +602,7 @@ globalThis.etraCharacters = [
       "분노",
       "행동"
     ],
-    "portrait": "portraits/tachibana.webp",
+    "portrait": "portraits/tachibana.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%82%BF%E3%83%81%E3%83%90%E3%83%8A(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%ED%83%80%EC%B9%98%EB%B0%94%EB%82%98(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -651,7 +651,7 @@ globalThis.etraCharacters = [
       "확인",
       "승부욕"
     ],
-    "portrait": "portraits/tokusa.webp",
+    "portrait": "portraits/tokusa.webp?v=roster",
     "pixiv": "https://dic.pixiv.net/a/%E3%83%88%E3%82%AF%E3%82%B5(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%ED%86%A0%EC%BF%A0%EC%82%AC",
     "sections": [

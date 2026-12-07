@@ -1,11 +1,7 @@
 const get = (id) => document.getElementById(id);
 const characterData = globalThis.etraCharacters;
 const world = globalThis.etraWorld;
-const loreData = globalThis.etraLore.map((item) => ({ ...item, body: world[item.section][1] }));
 const tabs = [...document.querySelectorAll('.tabs a')];
-const labels = { world: '세계관', characters: '캐릭터', lore: '세부 설정 로어북' };
-const catalogs = { characters: characterData, lore: loreData };
-const filters = { characters: { query: '', group: '' }, lore: { query: '', group: '' } };
 const search = get('search');
 const group = get('group');
 const entries = get('entries');
@@ -64,8 +60,8 @@ async function copy(value) {
   noticeTimer = setTimeout(() => { notice.hidden = true; }, 3000);
 }
 
-function copyButton(text, value, primary = false) {
-  const button = node('button', text, primary ? 'button primary' : 'button');
+function copyButton(text, value) {
+  const button = node('button', text, 'button primary');
   button.type = 'button';
   button.addEventListener('click', () => copy(value));
   return button;
@@ -73,11 +69,12 @@ function copyButton(text, value, primary = false) {
 
 function getRoute() {
   const [rawPage, rawName] = location.hash.slice(1).split('/');
-  const page = rawPage === 'lorebook' ? 'lore' : Object.hasOwn(labels, rawPage) ? rawPage : 'world';
+  const page = rawPage === 'characters' ? 'characters' : 'world';
+  const legacy = rawPage === 'lore' || rawPage === 'lorebook';
   try {
-    return { page, name: rawName ? decodeURIComponent(rawName) : '' };
+    return { page, name: rawName ? decodeURIComponent(rawName) : '', legacy };
   } catch {
-    return { page, name: '' };
+    return { page, name: '', legacy };
   }
 }
 
@@ -91,27 +88,23 @@ function searchRank(item, query) {
   if (name === query) return 0;
   if (name.includes(query)) return 1;
   if (item.keywords.some((key) => normalize(key).includes(query)) || normalize(item.roman || '').includes(query)) return 2;
-  const content = [item.short, item.body || item.sections.map(([, value]) => value).join('\n')].join('\n');
+  const content = [item.short, ...item.sections.map(([, value]) => value)].join('\n');
   return normalize(content).includes(query) ? 3 : -1;
 }
 
-function matchingItems(page) {
-  const state = filters[page];
-  const query = normalize(state.query);
-  return catalogs[page]
-    .filter((item) => !state.group || item.group === state.group)
+function matchingItems() {
+  const query = normalize(search.value);
+  return characterData
+    .filter((item) => !group.value || item.group === group.value)
     .map((item) => ({ item, rank: searchRank(item, query) }))
     .filter(({ rank }) => rank >= 0)
     .sort((first, second) => first.rank - second.rank)
     .map(({ item }) => item);
 }
 
-function configureFilters(page) {
-  const state = filters[page];
-  const groups = [...new Set(catalogs[page].map((item) => item.group))];
+function configureFilters() {
+  const groups = [...new Set(characterData.map((item) => item.group))];
   group.replaceChildren(new Option('전체', ''), ...groups.map((value) => new Option(value, value)));
-  search.value = state.query;
-  group.value = state.group;
 }
 
 function portrait(item, thumbnail = false) {
@@ -149,19 +142,17 @@ function renderBlock(title, value, ageList = false) {
   return section;
 }
 
-function renderDetail(item, page) {
+function renderDetail(item) {
   const heading = node('h3', item?.name || '일치하는 항목이 없습니다.');
   heading.id = 'detail-title';
   heading.tabIndex = -1;
   detail.replaceChildren(heading);
   if (!item) return;
 
-  const isCharacter = page === 'characters';
   const identity = node('header', undefined, 'identity');
   const intro = node('div');
   intro.append(node('span', item.group, 'chip'), heading, node('p', item.short));
-  if (isCharacter) identity.append(portrait(item));
-  identity.append(intro);
+  identity.append(portrait(item), intro);
 
   const keywords = node('ul', undefined, 'keywords');
   keywords.setAttribute('aria-label', '검색 키워드');
@@ -169,41 +160,30 @@ function renderDetail(item, page) {
   const actions = node('div', undefined, 'actions');
   detail.append(identity, keywords, actions);
 
-  if (isCharacter) {
-    const prompt = [item.name, ...item.sections.map((field) => field.join('\n'))].join('\n\n');
-    actions.append(copyButton('프로필 프롬프트 복사', prompt, true), node('span', lengthLabel(prompt), 'measure'));
-    detail.append(...item.sections.map(([title, value]) => renderBlock(title, value, title === '외모')));
-    if (item.pixiv && item.wiki) {
-      const sources = node('p', undefined, 'detail-source');
-      const pixiv = node('a', '픽시브 인물 문서');
-      pixiv.href = item.pixiv;
-      const wiki = node('a', '첨부 프로필 이미지 출처');
-      wiki.href = item.wiki;
-      sources.append(pixiv, document.createTextNode(' · '), wiki);
-      detail.append(sources);
-    }
-    return;
+  const prompt = [item.name, ...item.sections.map((field) => field.join('\n'))].join('\n\n');
+  actions.append(copyButton('프로필 프롬프트 복사', prompt), node('span', lengthLabel(prompt), 'measure'));
+  detail.append(...item.sections.map(([title, value]) => renderBlock(title, value, title === '외모')));
+  if (item.pixiv && item.wiki) {
+    const sources = node('p', undefined, 'detail-source');
+    const pixiv = node('a', '픽시브 인물 문서');
+    pixiv.href = item.pixiv;
+    const wiki = node('a', '첨부 프로필 이미지 출처');
+    wiki.href = item.wiki;
+    sources.append(pixiv, document.createTextNode(' · '), wiki);
+    detail.append(sources);
   }
-
-  actions.append(
-    copyButton('항목 전체 복사', [item.name, item.keywords.join(', '), item.body].join('\n\n'), true),
-    copyButton('본문 복사', item.body),
-    node('span', lengthLabel(item.body), 'measure')
-  );
-  detail.append(renderBlock('상세 설정', item.body));
 }
 
-function renderCatalog(page, name) {
-  const items = matchingItems(page);
+function renderCatalog(name, items = matchingItems()) {
   const selected = items.find((item) => item.name === name) || items[0];
   const previousScroll = entries.scrollTop;
   const fragment = document.createDocumentFragment();
   for (const item of items) {
     const outer = node('li');
     const link = node('a');
-    link.href = '#' + page + '/' + encodeURIComponent(item.name);
+    link.href = '#characters/' + encodeURIComponent(item.name);
     if (item === selected) link.setAttribute('aria-current', 'true');
-    if (page === 'characters') link.append(portrait(item, true));
+    link.append(portrait(item, true));
     const copy = node('span', undefined, 'entry-copy');
     copy.append(node('strong', item.name), node('small', item.short));
     link.append(copy);
@@ -213,11 +193,11 @@ function renderCatalog(page, name) {
   entries.replaceChildren(fragment);
   entries.scrollTop = previousScroll;
   get('results').textContent = items.length + '개 항목';
-  renderDetail(selected, page);
+  renderDetail(selected);
 }
 
 function renderRoute() {
-  const { page, name } = getRoute();
+  const { page, name, legacy } = getRoute();
   const changed = currentPage !== page;
   currentPage = page;
   get('world').hidden = page !== 'world';
@@ -226,20 +206,26 @@ function renderRoute() {
     if (tab.dataset.page === page) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   }
-  if (page === 'world') return;
-  get('catalog-title').textContent = labels[page];
-  const target = catalogs[page].find((item) => item.name === name);
-  if (target && !matchingItems(page).includes(target)) filters[page] = { query: '', group: '' };
-  configureFilters(page);
+  if (page === 'world') {
+    const section = name && get('world/' + name);
+    if (legacy) history.replaceState(history.state, '', section ? '#world/' + encodeURIComponent(name) : '#world');
+    if (section) section.scrollIntoView({ block: 'start' });
+    return;
+  }
+  const target = characterData.find((item) => item.name === name);
+  let items = matchingItems();
+  if (target && !items.includes(target)) {
+    search.value = '';
+    group.value = '';
+    items = matchingItems();
+  }
   if (changed) entries.scrollTop = 0;
-  renderCatalog(page, name);
+  renderCatalog(name, items);
 }
 
 function onFilter() {
-  if (!catalogs[currentPage]) return;
-  filters[currentPage] = { query: search.value, group: group.value };
   entries.scrollTop = 0;
-  renderCatalog(currentPage, getRoute().name);
+  renderCatalog(getRoute().name);
 }
 
 entries.addEventListener('click', (event) => {
@@ -264,9 +250,17 @@ const worldPrompt = world.map((section) => section.join('\n')).join('\n\n');
 get('world-length').textContent = lengthLabel(worldPrompt);
 get('copy-world').addEventListener('click', () => copy(worldPrompt));
 get('character-count').textContent = characterData.length;
-get('lore-count').textContent = loreData.length;
+configureFilters();
+get('world-contents').append(...world.map(([title]) => {
+  const entry = node('li');
+  const link = node('a', title);
+  link.href = '#world/' + encodeURIComponent(title);
+  entry.append(link);
+  return entry;
+}));
 get('world-body').append(...world.map(([title, body]) => {
   const section = node('section');
+  section.id = 'world/' + title;
   section.append(node('h3', title), ...body.split('\n\n').map((paragraph) => node('p', paragraph)));
   return section;
 }));
