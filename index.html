@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="에트라의 황당한 극장 리루 AI 채팅 설정집. 옴니버스 세계관, 캐릭터 15명, 세부 설정 로어북.">
+  <title>에트라의 황당한 극장! | 리루 설정집</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="world.js" defer></script>
+  <script src="characters.js" defer></script>
+  <script src="lore.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="hero">
+    <div class="wrap">
+      <p class="label">리루 AI 채팅 설정집</p>
+      <h1>에트라의 황당한 극장!</h1>
+      <p class="subtitle">같은 인물, 매번 새로운 이야기. 현대 일본을 배경으로 한 옴니버스.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav class="tabs" aria-label="설정집 메뉴">
+      <a href="#world" data-page="world" aria-current="page">세계관</a>
+      <a href="#characters" data-page="characters">캐릭터 <span id="character-count"></span></a>
+      <a href="#lore" data-page="lore">세부 설정 <span id="lore-count"></span></a>
+    </nav>
+    <main id="main" tabindex="-1">
+      <noscript>설정집의 본문과 검색을 사용하려면 JavaScript를 켜 주세요.</noscript>
+      <section id="world" aria-labelledby="world-title">
+        <div class="section-head">
+          <div>
+            <h2 id="world-title">세계관 프롬프트</h2>
+            <p class="muted">배역 선정부터 장면의 전환과 결말까지</p>
+          </div>
+          <div class="actions">
+            <span class="measure" id="world-length"></span>
+            <button class="button primary" type="button" id="copy-world">프롬프트 복사</button>
+          </div>
+        </div>
+        <article id="world-body" class="paper world-paper"></article>
+        <details class="sources">
+          <summary>참고 자료</summary>
+          <ul>
+            <li><a href="https://dic.pixiv.net/a/%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F%21#h4_11">픽시브 백과사전 · 작품 개요와 등장인물</a></li>
+            <li><a href="https://namu.wiki/w/에트라의%20황당한%20극장!">나무위키 · 인물 정보 및 프로필 이미지</a></li>
+          </ul>
+        </details>
+      </section>
+      <section id="catalog" aria-labelledby="catalog-title" hidden>
+        <div class="section-head">
+          <h2 id="catalog-title"></h2>
+        </div>
+        <div class="catalog-grid">
+          <aside id="catalog-index" class="paper index" aria-label="항목 찾기">
+            <div class="filters">
+              <label>검색 <input id="search" type="search" placeholder="이름, 키워드, 본문" autocomplete="off"></label>
+              <label>분류 <select id="group"></select></label>
+              <p id="results" class="muted" role="status"></p>
+            </div>
+            <ul id="entries" class="entries"></ul>
+          </aside>
+          <article id="detail" class="paper detail" aria-labelledby="detail-title"></article>
+        </div>
+      </section>
+    </main>
+    <footer>에트라의 황당한 극장! 팬 설정집</footer>
+  </div>
+  <div class="notice" id="notice" role="status" hidden></div>
+</body>
+</html>
