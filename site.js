@@ -1,7 +1,11 @@
 const get = (id) => document.getElementById(id);
 const characterData = globalThis.etraCharacters;
-const world = globalThis.etraWorld;
 const tabs = [...document.querySelectorAll('.tabs a')];
+const pages = new Map([
+  ['world', get('world')],
+  ['population-plan', get('population-plan')],
+  ['characters', get('catalog')],
+]);
 const search = get('search');
 const group = get('group');
 const entries = get('entries');
@@ -69,7 +73,7 @@ function copyButton(text, value) {
 
 function getRoute() {
   const [rawPage, rawName] = location.hash.slice(1).split('/');
-  const page = rawPage === 'characters' ? 'characters' : 'world';
+  const page = pages.has(rawPage) ? rawPage : 'world';
   const legacy = rawPage === 'lore' || rawPage === 'lorebook';
   try {
     return { page, name: rawName ? decodeURIComponent(rawName) : '', legacy };
@@ -223,14 +227,13 @@ function renderRoute() {
   const { page, name, legacy } = getRoute();
   const changed = currentPage !== page;
   currentPage = page;
-  get('world').hidden = page !== 'world';
-  get('catalog').hidden = page === 'world';
+  for (const [id, panel] of pages) panel.hidden = id !== page;
   for (const tab of tabs) {
     if (tab.dataset.page === page) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   }
-  if (page === 'world') {
-    const section = name && get('world/' + name);
+  if (page !== 'characters') {
+    const section = name && get(page + '/' + name);
     if (legacy) history.replaceState(history.state, '', section ? '#world/' + encodeURIComponent(name) : '#world');
     if (section) section.scrollIntoView({ block: 'start' });
     return;
@@ -269,22 +272,58 @@ search.addEventListener('input', onFilter);
 group.addEventListener('change', onFilter);
 window.addEventListener('hashchange', renderRoute);
 
-const worldPrompt = world.map((section) => section.join('\n')).join('\n\n');
-get('world-length').textContent = lengthLabel(worldPrompt);
-get('copy-world').addEventListener('click', () => copy(worldPrompt));
+function renderPromptTable([headers, ...rows]) {
+  const table = node('table', undefined, 'prompt-table');
+  const head = table.createTHead().insertRow();
+  for (const header of headers) {
+    const cell = node('th', header);
+    cell.scope = 'col';
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const row of rows) {
+    body.insertRow().append(...row.map((cell) => node('td', cell)));
+  }
+  return table;
+}
+
+function renderPromptPage(page, sections) {
+  const contents = get(page + '-contents');
+  const body = get(page + '-body');
+  const prompt = sections.map(([title, ...blocks]) => {
+    const section = node('section');
+    section.id = page + '/' + title;
+    section.append(node('h3', title));
+    body.append(section);
+
+    const entry = node('li');
+    const link = node('a', title);
+    link.href = '#' + page + '/' + encodeURIComponent(title);
+    entry.append(link);
+    contents.append(entry);
+
+    const text = blocks.map((block) => {
+      if (typeof block === 'string') {
+        section.append(...block.split('\n\n').map((paragraph) => node('p', paragraph)));
+        return block;
+      }
+      if (block.table) {
+        section.append(renderPromptTable(block.table));
+        const [headers, ...rows] = block.table;
+        return [headers, headers.map(() => '---'), ...rows]
+          .map((row) => '| ' + row.join(' | ') + ' |').join('\n');
+      }
+      section.append(node('pre', block.card, 'prompt-card'));
+      return block.card;
+    }).join('\n\n');
+    return title + '\n' + text;
+  }).join('\n\n');
+  get(page + '-length').textContent = lengthLabel(prompt);
+  get('copy-' + page).addEventListener('click', () => copy(prompt));
+}
+
+renderPromptPage('world', globalThis.etraWorld);
+renderPromptPage('population-plan', globalThis.etraPopulationPlan);
 get('character-count').textContent = characterData.length;
 configureFilters();
-get('world-contents').append(...world.map(([title]) => {
-  const entry = node('li');
-  const link = node('a', title);
-  link.href = '#world/' + encodeURIComponent(title);
-  entry.append(link);
-  return entry;
-}));
-get('world-body').append(...world.map(([title, body]) => {
-  const section = node('section');
-  section.id = 'world/' + title;
-  section.append(node('h3', title), ...body.split('\n\n').map((paragraph) => node('p', paragraph)));
-  return section;
-}));
 renderRoute();

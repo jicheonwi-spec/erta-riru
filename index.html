@@ -6,10 +6,11 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="에트라의 황당한 극장 리루 AI 채팅 설정집. 옴니버스 세계관과 등장인물, 플레이어의 프로필과 의상 이미지.">
   <title>에트라의 황당한 극장! | 리루 설정집</title>
-  <link rel="stylesheet" href="site.css?v=3">
+  <link rel="stylesheet" href="site.css?v=4">
   <script src="world.js?v=2" defer></script>
+  <script src="population-plan.js?v=1" defer></script>
   <script src="characters.js?v=4" defer></script>
-  <script src="site.js?v=3" defer></script>
+  <script src="site.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
@@ -23,6 +24,7 @@
   <div class="wrap">
     <nav class="tabs" aria-label="설정집 메뉴">
       <a href="#world" data-page="world" aria-current="page">세계관</a>
+      <a href="#population-plan" data-page="population-plan">인류보완 계획</a>
       <a href="#characters" data-page="characters">캐릭터 <span id="character-count"></span></a>
     </nav>
     <main id="main" tabindex="-1">
@@ -49,6 +51,20 @@
             <li><a href="https://namu.wiki/w/에트라의%20황당한%20극장!">나무위키 · 등장인물 정보</a></li>
           </ul>
         </details>
+      </section>
+      <section id="population-plan" aria-labelledby="population-plan-title" hidden>
+        <div class="section-head">
+          <h2 id="population-plan-title">인류보완 계획</h2>
+          <div class="actions">
+            <span class="measure" id="population-plan-length"></span>
+            <button class="button primary" type="button" id="copy-population-plan">프롬프트 복사</button>
+          </div>
+        </div>
+        <nav class="paper world-contents" aria-labelledby="population-plan-contents-title">
+          <h3 id="population-plan-contents-title">인류보완 계획 목차</h3>
+          <ul id="population-plan-contents"></ul>
+        </nav>
+        <article id="population-plan-body" class="paper world-paper"></article>
       </section>
       <section id="catalog" aria-labelledby="catalog-title" hidden>
         <div class="section-head">
