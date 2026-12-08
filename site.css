@@ -96,7 +96,7 @@ main { padding-block: 38px 56px; min-height: 54vh; }
 .identity > div { min-width: 0; }
 .identity h3 { font-size: clamp(1.65rem, 4vw, 2.46rem); }
 .identity p { color: var(--muted); margin-top: .4rem; }
-.portrait { width: min(155px, 29vw); aspect-ratio: 4 / 5; flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; margin: 0; background: #f8f2ec; border: 1px solid var(--border); border-radius: 8px; }
+.portrait { width: min(155px, 29vw); aspect-ratio: 1; flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; margin: 0; background: #f8f2ec; border: 1px solid var(--border); border-radius: 8px; }
 .portrait img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .chip { display: inline-block; color: var(--deep); background: var(--pale); border: 1px solid #ecd2d9; border-radius: 99px; padding: .08rem .55rem; font-size: .8rem; }
 .identity .chip { margin-bottom: .45rem; }
@@ -104,6 +104,12 @@ main { padding-block: 38px 56px; min-height: 54vh; }
 .prompt-block { margin-top: 21px; padding-top: 14px; border-top: 1px solid var(--border); }
 .prompt-block h4 { color: var(--deep); font-size: 1.1rem; }
 .prompt-block p { white-space: pre-line; }
+.outfit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.outfit-grid figure { margin: 0; min-width: 0; }
+.outfit-grid a { display: block; background: #f8f2ec; border: 1px solid var(--border); border-radius: 8px; }
+.outfit-grid a:hover { border-color: var(--accent); }
+.outfit-grid img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.outfit-grid figcaption { margin-top: 4px; color: var(--muted); text-align: center; font-size: .88rem; font-weight: 750; }
 .age-appearances { margin: .65rem 0 0; }
 .age-appearances div { display: grid; grid-template-columns: 3.9rem minmax(0, 1fr); align-items: baseline; gap: .35rem; padding: .55rem 0; }
 .age-appearances div + div { border-top: 1px solid #f1e5db; }
@@ -118,6 +124,9 @@ footer { border-top: 1px solid var(--border); padding-block: 15px 25px; color: v
   .entries { max-height: 35vh; }
   main { padding-block: 26px 38px; }
   .hero { padding-block: 44px 48px; }
+}
+@media (max-width: 480px) {
+  .outfit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 375px) {
   .tabs { gap: 9px; }

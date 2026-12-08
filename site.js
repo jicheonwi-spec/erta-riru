@@ -142,6 +142,28 @@ function renderBlock(title, value, ageList = false) {
   return section;
 }
 
+function renderOutfits(item) {
+  const section = node('section', undefined, 'prompt-block outfits');
+  const grid = node('div', undefined, 'outfit-grid');
+  for (const [label, src] of item.outfits) {
+    const figure = node('figure');
+    const link = node('a');
+    const picture = node('img');
+    link.href = src;
+    link.setAttribute('aria-label', `${item.name} ${label} 의상 원본 보기`);
+    picture.src = src;
+    picture.alt = `${item.name} ${label} 의상`;
+    picture.loading = 'lazy';
+    picture.width = 1254;
+    picture.height = 1254;
+    link.append(picture);
+    figure.append(link, node('figcaption', label));
+    grid.append(figure);
+  }
+  section.append(node('h4', '의상'), grid);
+  return section;
+}
+
 function renderDetail(item) {
   const heading = node('h3', item?.name || '일치하는 항목이 없습니다.');
   heading.id = 'detail-title';
@@ -162,12 +184,13 @@ function renderDetail(item) {
 
   const prompt = [item.name, ...item.sections.map((field) => field.join('\n'))].join('\n\n');
   actions.append(copyButton('프로필 프롬프트 복사', prompt), node('span', lengthLabel(prompt), 'measure'));
-  detail.append(...item.sections.map(([title, value]) => renderBlock(title, value, title === '외모')));
+  if (item.outfits?.length) detail.append(renderOutfits(item));
+  detail.append(...item.sections.map(([title, value]) => renderBlock(title, value, title === '외모' && value.startsWith('아동 · '))));
   if (item.pixiv && item.wiki) {
     const sources = node('p', undefined, 'detail-source');
     const pixiv = node('a', '픽시브 인물 문서');
     pixiv.href = item.pixiv;
-    const wiki = node('a', '첨부 프로필 이미지 출처');
+    const wiki = node('a', '나무위키 인물 문서');
     wiki.href = item.wiki;
     sources.append(pixiv, document.createTextNode(' · '), wiki);
     detail.append(sources);

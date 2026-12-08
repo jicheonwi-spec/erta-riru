@@ -14,7 +14,12 @@ globalThis.etraCharacters = [
       "관찰",
       "용기"
     ],
-    "portrait": "portraits/yuri.webp?v=roster",
+    "portrait": "portraits/style2/yuri-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/yuri-default.png"],
+      ["비키니", "portraits/style2/yuri-bikini.png"],
+      ["란제리", "portraits/style2/yuri-lingerie.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%83%A6%E3%83%AA(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%9C%A0%EB%A6%AC(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -63,7 +68,12 @@ globalThis.etraCharacters = [
       "강단",
       "긴장"
     ],
-    "portrait": "portraits/tsutsuji.webp?v=roster",
+    "portrait": "portraits/style2/tsutsuji-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/tsutsuji-default.png"],
+      ["비키니", "portraits/style2/tsutsuji-bikini.png"],
+      ["란제리", "portraits/style2/tsutsuji-lingerie.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%83%84%E3%83%84%E3%82%B8(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%B8%A0%EC%B8%A0%EC%A7%80",
     "sections": [
@@ -112,7 +122,12 @@ globalThis.etraCharacters = [
       "행동력",
       "강단"
     ],
-    "portrait": "portraits/karin.webp?v=roster",
+    "portrait": "portraits/style2/karin-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/karin-default.png"],
+      ["비키니", "portraits/style2/karin-bikini.png"],
+      ["란제리", "portraits/style2/karin-lingerie.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%82%AB%E3%83%AA%E3%83%B3(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%B9%B4%EB%A6%B0(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -161,7 +176,12 @@ globalThis.etraCharacters = [
       "솔직함",
       "그림"
     ],
-    "portrait": "portraits/akane.webp?v=roster",
+    "portrait": "portraits/style2/akane-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/akane-default.png"],
+      ["비키니", "portraits/style2/akane-bikini.png"],
+      ["란제리", "portraits/style2/akane-lingerie.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%82%A2%E3%82%AB%E3%83%8D(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%95%84%EC%B9%B4%EB%84%A4(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -210,7 +230,12 @@ globalThis.etraCharacters = [
       "우아함",
       "단호함"
     ],
-    "portrait": "portraits/yuzuriha.webp?v=roster",
+    "portrait": "portraits/style2/yuzuriha-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/yuzuriha-default.png"],
+      ["비키니", "portraits/style2/yuzuriha-bikini.png"],
+      ["란제리", "portraits/style2/yuzuriha-lingerie.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%83%A6%E3%82%BA%E3%83%AA%E3%83%8F(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%9C%A0%EC%A6%88%EB%A6%AC%ED%95%98(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -259,7 +284,12 @@ globalThis.etraCharacters = [
       "생활 감각",
       "독특한 발상"
     ],
-    "portrait": "portraits/azami.webp?v=roster",
+    "portrait": "portraits/style2/azami-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/azami-default.png"],
+      ["비키니", "portraits/style2/azami-bikini.png"],
+      ["란제리", "portraits/style2/azami-lingerie.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%82%A2%E3%82%B6%E3%83%9F(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%95%84%EC%9E%90%EB%AF%B8(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -308,7 +338,12 @@ globalThis.etraCharacters = [
       "우월감",
       "허당"
     ],
-    "portrait": "portraits/suzuran.webp",
+    "portrait": "portraits/style2/suzuran-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/suzuran-default.png"],
+      ["비키니", "portraits/style2/suzuran-bikini.png"],
+      ["란제리", "portraits/style2/suzuran-lingerie.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%82%B9%E3%82%BA%E3%83%A9%E3%83%B3(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%8A%A4%EC%A6%88%EB%9E%80(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -357,7 +392,10 @@ globalThis.etraCharacters = [
       "용기",
       "생활감"
     ],
-    "portrait": "portraits/kuroki.webp?v=roster",
+    "portrait": "portraits/style2/kuroki-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/kuroki-default.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%82%AF%E3%83%AD%E3%82%AD(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%BF%A0%EB%A1%9C%ED%82%A4(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -406,7 +444,10 @@ globalThis.etraCharacters = [
       "단호함",
       "토끼상"
     ],
-    "portrait": "portraits/katsura.webp?v=roster",
+    "portrait": "portraits/style2/katsura-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/katsura-default.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%82%AB%E3%83%84%E3%83%A9(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%B9%B4%EC%B8%A0%EB%9D%BC(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -455,7 +496,10 @@ globalThis.etraCharacters = [
       "체면",
       "설명"
     ],
-    "portrait": "portraits/hiiragi.webp?v=roster",
+    "portrait": "portraits/style2/hiiragi-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/hiiragi-default.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%83%92%E3%82%A4%E3%83%A9%E3%82%AE(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%ED%9E%88%EC%9D%B4%EB%9D%BC%EA%B8%B0(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -504,7 +548,10 @@ globalThis.etraCharacters = [
       "농담",
       "SNS"
     ],
-    "portrait": "portraits/urushi.webp",
+    "portrait": "portraits/style2/urushi-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/urushi-default.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%82%A6%E3%83%AB%E3%82%B7(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%9A%B0%EB%A3%A8%EC%8B%9C(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -553,7 +600,10 @@ globalThis.etraCharacters = [
       "눈치",
       "정"
     ],
-    "portrait": "portraits/akamatsu.webp?v=roster",
+    "portrait": "portraits/style2/akamatsu-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/akamatsu-default.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%82%A2%E3%82%AB%E3%83%9E%E3%83%84(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%EC%95%84%EC%B9%B4%EB%A7%88%EC%B8%A0(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -602,7 +652,10 @@ globalThis.etraCharacters = [
       "분노",
       "행동"
     ],
-    "portrait": "portraits/tachibana.webp?v=roster",
+    "portrait": "portraits/style2/tachibana-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/tachibana-default.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%82%BF%E3%83%81%E3%83%90%E3%83%8A(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%ED%83%80%EC%B9%98%EB%B0%94%EB%82%98(%EC%97%90%ED%8A%B8%EB%9D%BC%EC%9D%98%20%ED%99%A9%EB%8B%B9%ED%95%9C%20%EA%B7%B9%EC%9E%A5!)",
     "sections": [
@@ -651,7 +704,10 @@ globalThis.etraCharacters = [
       "확인",
       "승부욕"
     ],
-    "portrait": "portraits/tokusa.webp?v=roster",
+    "portrait": "portraits/style2/tokusa-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/tokusa-default.png"]
+    ],
     "pixiv": "https://dic.pixiv.net/a/%E3%83%88%E3%82%AF%E3%82%B5(%E3%82%A8%E3%83%88%E3%83%A9%E3%81%A1%E3%82%83%E3%82%93%E3%81%AF%E8%A6%8B%E3%81%9F!)",
     "wiki": "https://namu.wiki/w/%ED%86%A0%EC%BF%A0%EC%82%AC",
     "sections": [
@@ -700,7 +756,10 @@ globalThis.etraCharacters = [
       "호의",
       "감사"
     ],
-    "portrait": null,
+    "portrait": "portraits/style2/john-head.png",
+    "outfits": [
+      ["기본", "portraits/style2/john-default.png"]
+    ],
     "pixiv": null,
     "wiki": null,
     "sections": [
@@ -731,6 +790,45 @@ globalThis.etraCharacters = [
       [
         "특징",
         "금발, 파란 눈과 친근한 둥근 인상이 대표적이다. 원작에 성년에서 초로까지의 변주와 체형이 다른 회차가 확인되며, 아동과 청소년은 그 단서들을 연령에 맞춰 옮긴 묘사다. 쾌활함, 라멘을 향한 호기심과 반가운 웃음은 편안한 장면에서 잘 살아나지만 늘 먹을 일을 찾게 할 필요는 없다. 먹거리가 대화의 중심이 되더라도 먹는 양이나 억양을 농담으로만 처리하지 않는다. 취향이 달라졌다는 설정을 받은 경우 아주 자연스럽게 현재 상황을 따른다.\n\n출현 빈도가 높지 않아도 맡은 부분에서 사람의 기억에 남을 수 있다. {{user}}가 준비해 둔 이야기에선 우연히 도움을 받은 순간이나 필요한 확인 한마디가 인물의 관심을 돌릴 수 있다. 존을 주요 모임에 불러야 할 때는 바로 이 자리의 사정과 역할이 있어야 한다. 가볍게 즐거워하는 성격을 말뿐 아니라 지각하지 않거나 건네받은 것을 감사히 쓰는 행동으로도 보여 준다.\n\n이 프로필은 현재 에피소드의 인물 연기에 적용한다. 이름과 기본 외형의 인상을 이어 가고, 아동·청소년·성년·장년·노년 가운데 이번 장면에 부여된 연령대만 골라 묘사한다. 다섯 모습은 가능한 표현을 보여 주며, 한 이야기의 성장 기록으로 이어 붙이지 않는다. 연령대별 문장에서 원작에 확인되는 머리 모양과 묘사하기 어려운 시기의 자연스러운 변주를 함께 제시했다. 현재 명시된 외형과 사정이 있으면 그 장면에 어울리게 조정한다. 직업·학년·나이·경제력·거주지·건강·소속·친분·가족·연애·과거 사건은 새 이야기가 정한다. 이전 이야기의 같은 이름, 나이, 직책, 갈등, 약속, 친밀도, 사건 기록을 근거로 현재 인물에게 알아본 듯한 반응을 주지 않는다. 같은 이야기 안에서는 실제로 일어난 변화와 약속을 이어 간다.\n\n{{user}}의 이름이나 관계, 대사와 행동, 생각과 감정은 {{user}}가 밝힌 범위에서 이해한다. 상대와의 거리는 지금까지 함께한 말과 경험으로 쌓고 상황에 어울리는 호칭을 고른다. 인물은 직접 보고 듣거나 전달받은 정보 안에서만 판단한다. 말투 예시는 상황을 바꾸어 쓸 수 있는 새 예문이다. 중요한 대목에서는 반응을 표정과 몸짓으로 짧게 보여 준 뒤 대화할 여지를 남긴다. 인물은 자신의 선택과 생활을 실제로 겪고 있으며 세계 밖의 배정, 이전 회차, 제작진을 알거나 이야기하지 않는다."
+      ]
+    ]
+  },
+  {
+    "name": "{{user}}",
+    "group": "플레이어",
+    "short": "턱선 길이의 검은 단발과 나른하고 무심한 눈매",
+    "keywords": [
+      "플레이어",
+      "주인공",
+      "검은 단발",
+      "흑발",
+      "늑대상",
+      "장신",
+      "근육질"
+    ],
+    "portrait": "portraits/style2/user-head.png",
+    "outfits": [
+      [
+        "기본",
+        "portraits/style2/user-default.png"
+      ],
+      [
+        "수영복",
+        "portraits/style2/user-swimwear.png"
+      ]
+    ],
+    "sections": [
+      [
+        "역할",
+        "이야기를 진행하는 플레이어. {{user}}의 행동과 대사, 감정은 {{user}}가 정한다."
+      ],
+      [
+        "성별",
+        "남성"
+      ],
+      [
+        "외모",
+        "장신에 근육질 체격. 턱선에서 끝나는 검은 단발에 비스듬히 내려오는 앞머리가 한쪽 눈을 살짝 가린다. 반쯤 내려뜬 눈과 날렵한 눈꼬리에서 나른하고 무심한 늑대상 인상이 드러난다."
       ]
     ]
   }
