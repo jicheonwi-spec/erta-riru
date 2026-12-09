@@ -107,18 +107,18 @@ main { padding-block: 38px 56px; min-height: 54vh; }
 .keywords { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 18px 0 14px; padding: 0; }
 .prompt-block { margin-top: 21px; padding-top: 14px; border-top: 1px solid var(--border); }
 .prompt-block h4 { color: var(--deep); font-size: 1.1rem; }
-.prompt-block p { white-space: pre-line; }
+.detail .prompt-block p { margin: 0; white-space: pre-line; }
+.prompt-label { color: var(--deep); }
 .outfit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .outfit-grid figure { margin: 0; min-width: 0; }
 .outfit-grid a { display: block; background: #f8f2ec; border: 1px solid var(--border); border-radius: 8px; }
 .outfit-grid a:hover { border-color: var(--accent); }
 .outfit-grid img { display: block; width: 100%; height: auto; border-radius: 7px; }
 .outfit-grid figcaption { margin-top: 4px; color: var(--muted); text-align: center; font-size: .88rem; font-weight: 750; }
-.age-appearances { margin: .65rem 0 0; }
-.age-appearances div { display: grid; grid-template-columns: 3.9rem minmax(0, 1fr); align-items: baseline; gap: .35rem; padding: .55rem 0; }
-.age-appearances div + div { border-top: 1px solid #f1e5db; }
+.age-appearances { margin: .85rem 0 0; }
+.age-appearances div + div { margin-top: .9rem; }
 .age-appearances dt { font-weight: 750; color: var(--deep); }
-.age-appearances dd { margin: 0; overflow-wrap: anywhere; }
+.age-appearances dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
 .detail-source { font-size: .86rem; }
 footer { border-top: 1px solid var(--border); padding-block: 15px 25px; color: var(--muted); font-size: .87rem; }
 .notice { position: fixed; right: 14px; bottom: 14px; z-index: 3; max-width: calc(100% - 28px); padding: .55rem .9rem; border: 1px solid var(--border); background: var(--paper); border-radius: 7px; box-shadow: 0 10px 26px #46232628; }
@@ -135,5 +135,4 @@ footer { border-top: 1px solid var(--border); padding-block: 15px 25px; color: v
 @media (max-width: 375px) {
   .tabs { gap: 9px; }
   .tabs a { font-size: .89rem; }
-  .age-appearances div { grid-template-columns: 1fr; gap: .05rem; }
 }

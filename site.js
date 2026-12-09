@@ -129,10 +129,22 @@ function portrait(item, thumbnail = false) {
   return frame;
 }
 
-function renderAges(value) {
+function parseAgePeriods(title, value) {
+  if (title !== '외모') return null;
+  const lines = value.split('\n');
+  const periods = lines.map((line) => /^(아동|청소년|성년|장년|노년) · (.+)$/.exec(line));
+  if (!periods.every(Boolean)) return null;
+  return periods.map(([, age, description]) => [age + '기', description]);
+}
+
+function formatPromptBlock({ title, value, ages }) {
+  if (!ages) return title + ': ' + value;
+  return title + ':\n\n' + ages.map(([age, description]) => age + '\n' + description).join('\n\n');
+}
+
+function renderAges(ages) {
   const list = node('dl', undefined, 'age-appearances');
-  for (const line of value.split('\n')) {
-    const [age, description] = line.split(' · ', 2);
+  for (const [age, description] of ages) {
     const row = node('div');
     row.append(node('dt', age), node('dd', description));
     list.append(row);
@@ -140,9 +152,15 @@ function renderAges(value) {
   return list;
 }
 
-function renderBlock(title, value, ageList = false) {
+function renderBlock({ title, value, ages }) {
   const section = node('section', undefined, 'prompt-block');
-  section.append(node('h4', title), ageList ? renderAges(value) : node('p', value));
+  if (ages) {
+    section.append(node('h4', title + ':'), renderAges(ages));
+  } else {
+    const paragraph = node('p');
+    paragraph.append(node('strong', title + ':', 'prompt-label'), document.createTextNode(' ' + value));
+    section.append(paragraph);
+  }
   return section;
 }
 
@@ -186,10 +204,11 @@ function renderDetail(item) {
   const actions = node('div', undefined, 'actions');
   detail.append(identity, keywords, actions);
 
-  const prompt = [item.name, ...item.sections.map((field) => field.join('\n'))].join('\n\n');
+  const sections = item.sections.map(([title, value]) => ({ title, value, ages: parseAgePeriods(title, value) }));
+  const prompt = sections.map(formatPromptBlock).join('\n\n');
   actions.append(copyButton('프로필 프롬프트 복사', prompt), node('span', lengthLabel(prompt), 'measure'));
   if (item.outfits?.length) detail.append(renderOutfits(item));
-  detail.append(...item.sections.map(([title, value]) => renderBlock(title, value, title === '외모' && value.startsWith('아동 · '))));
+  detail.append(...sections.map(renderBlock));
   if (item.pixiv && item.wiki) {
     const sources = node('p', undefined, 'detail-source');
     const pixiv = node('a', '픽시브 인물 문서');
